@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página Web </title>
+    
+    <!-- CSS integrado -->
+    <style>
+        /* Estilo base para el div */
+        #miDiv {
+            padding: 20px;
+            border: 1px solid green;
+        }
+
+        /* Clase que se añade al pasar el ratón */
+        .resaltado {
+            background-color: yellow;
+            border: 2px solid violet;
+        }
+    </style>
+</head>
+<body>
+    <div id="miDiv">
+        <p id="miParrafo">Este es un párrafo.</p>
+        <button id="miBoton">Haz clic aquí</button>
+    </div>
+
+    <ul id="miLista">
+        <li>Elemento de lista</li>
+    </ul>
+
+    <!-- JavaScript integrado -->
+    <script>
+        // Esperar que el DOM esté completamente cargado en la página
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const boton = document.getElementById('miBoton');
+            const parrafo = document.getElementById('miParrafo');
+            const div = document.getElementById('miDiv');
+            const lista = document.getElementById('miLista');
+
+            // Evento: cambiar texto del párrafo al hacer clic en el botón
+            boton.addEventListener('click', () => {
+                parrafo.textContent = '¡Has hecho clic en el botón!';
+            });
+
+            // Evento: añadir clase CSS al pasar el ratón sobre el div
+            div.addEventListener('mouseenter', () => {
+                div.classList.add('resaltado');
+            });
+
+            // Evento: quitar clase cuando se sale con el ratón
+            div.addEventListener('mouseleave', () => {
+                div.classList.remove('resaltado');
+            });
+
+            // Crear y añadir un nuevo elemento <li> a la lista <ul>
+            const nuevoElemento = document.createElement('li');
+            nuevoElemento.textContent = 'Nuevo elemento añadido al cargar la página';
+            lista.appendChild(nuevoElemento);
+        });
+    </script>
+</body>
+</html>
